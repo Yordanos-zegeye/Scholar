@@ -1,0 +1,109 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: scholar-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-scholar}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-scholar_local_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-scholar}
+    ports:
+      - "${POSTGRES_HOST_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-scholar} -d ${POSTGRES_DB:-scholar}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  searxng:
+    image: searxng/searxng:latest
+    container_name: scholar-searxng
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./searxng:/etc/searxng:rw
+    environment:
+      SEARXNG_BASE_URL: http://localhost:8080/
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: scholar-api
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-scholar}:${POSTGRES_PASSWORD:-scholar_local_dev}@postgres:5432/${POSTGRES_DB:-scholar}
+      OLLAMA_BASE_URL: ${OLLAMA_DOCKER_URL:-http://host.docker.internal:11434}
+      SEARXNG_URL: http://searxng:8080
+      SEEDS_PATH: /app/seeds/sources.yaml
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/app:/app/app
+      - ./seeds:/app/seeds:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers ${API_WORKERS:-2}
+
+  # Optional Cloudflare Tunnel to expose ONLY api:8000 publicly via HTTPS (no open router ports).
+  # Start with: docker compose --profile tunnel up -d
+  # For a quick zero-domain test URL, leave CLOUDFLARE_TUNNEL_TOKEN empty to get a trycloudflare.com URL in logs.
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: scholar-tunnel
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    command: >
+      sh -c 'if [ -n "$$TUNNEL_TOKEN" ]; then
+        exec cloudflared tunnel --no-autoupdate run --token "$$TUNNEL_TOKEN";
+      else
+        exec cloudflared tunnel --no-autoupdate --url http://api:8000;
+      fi'
+    depends_on:
+      - api
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: scholar-worker
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-scholar}:${POSTGRES_PASSWORD:-scholar_local_dev}@postgres:5432/${POSTGRES_DB:-scholar}
+      OLLAMA_BASE_URL: ${OLLAMA_DOCKER_URL:-http://host.docker.internal:11434}
+      SEARXNG_URL: http://searxng:8080
+      SEEDS_PATH: /app/seeds/sources.yaml
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./backend/app:/app/app
+      - ./seeds:/app/seeds:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      searxng:
+        condition: service_started
+    command: python -m app.crawler.worker
+
+volumes:
+  pgdata:

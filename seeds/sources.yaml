@@ -1,0 +1,456 @@
+# Curated global scholarship sources (official portals first, reputable discovery directories second).
+# authority_tier: official_gov | university | foundation | aggregator
+# Higher tiers win during deduplication and rank higher in AI retrieval.
+# The crawler also recursively follows same-domain scholarship & guideline PDF links (up to MAX_CRAWL_DEPTH)
+# and rotates through all discovery_queries below via self-hosted SearXNG.
+
+seeds:
+  # ── Europe (EU & Pan-European) ─────────────────────────────────────────
+  - name: Erasmus Mundus Joint Masters Catalogue (EU)
+    url: https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en
+    authority_tier: official_gov
+    country_hint: MULTIPLE
+    priority: 100
+    notes: Fully funded EU joint master's programs across multiple European countries.
+
+  - name: EURAXESS Jobs & Funding Portal (EU Research / PhD / Postdoc)
+    url: https://euraxess.ec.europa.eu/jobs/search
+    authority_tier: official_gov
+    country_hint: MULTIPLE
+    priority: 95
+
+  - name: Marie Skłodowska-Curie Actions (EU Doctoral & Postdoctoral)
+    url: https://marie-sklodowska-curie-actions.ec.europa.eu/
+    authority_tier: official_gov
+    country_hint: MULTIPLE
+    priority: 95
+
+  # ── United Kingdom & Ireland ───────────────────────────────────────────
+  - name: Chevening Scholarships (UK Government)
+    url: https://www.chevening.org/scholarships/
+    authority_tier: official_gov
+    country_hint: GB
+    priority: 100
+
+  - name: Commonwealth Scholarships (UK FCDO)
+    url: https://cscuk.fcdo.gov.uk/scholarships/
+    authority_tier: official_gov
+    country_hint: GB
+    priority: 95
+
+  - name: Gates Cambridge Scholarship (University of Cambridge)
+    url: https://www.gatescambridge.org/apply/
+    authority_tier: foundation
+    country_hint: GB
+    priority: 95
+
+  - name: Rhodes Scholarship (University of Oxford)
+    url: https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/
+    authority_tier: foundation
+    country_hint: GB
+    priority: 95
+
+  - name: Clarendon Fund Scholarships (University of Oxford)
+    url: https://www.ox.ac.uk/clarendon
+    authority_tier: university
+    country_hint: GB
+    priority: 92
+
+  - name: Government of Ireland International Education Scholarships (GOI-IES)
+    url: https://hea.ie/policy/internationalisation/goi-ies/
+    authority_tier: official_gov
+    country_hint: IE
+    priority: 88
+
+  # ── Western, Northern & Central Europe ─────────────────────────────────
+  - name: DAAD Scholarship Database (Germany)
+    url: https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/
+    authority_tier: official_gov
+    country_hint: DE
+    priority: 100
+
+  - name: France Excellence Eiffel Scholarship (Campus France)
+    url: https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program
+    authority_tier: official_gov
+    country_hint: FR
+    priority: 92
+
+  - name: Swiss Government Excellence Scholarships (SBFI)
+    url: https://www.sbfi.admin.ch/sbfi/en/home/education/scholarships-and-grants/swiss-government-excellence-scholarships.html
+    authority_tier: official_gov
+    country_hint: CH
+    priority: 95
+
+  - name: ETH Zurich Excellence Scholarship & Opportunity Programme
+    url: https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html
+    authority_tier: university
+    country_hint: CH
+    priority: 90
+
+  - name: EPFL Excellence Fellowships (Switzerland)
+    url: https://www.epfl.ch/education/master/excellence-fellowships/
+    authority_tier: university
+    country_hint: CH
+    priority: 90
+
+  - name: Swedish Institute Scholarships for Global Professionals (SISGP)
+    url: https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/
+    authority_tier: official_gov
+    country_hint: SE
+    priority: 92
+
+  - name: Study in Finland Scholarships Hub
+    url: https://www.studyinfinland.fi/scholarships
+    authority_tier: official_gov
+    country_hint: FI
+    priority: 86
+
+  - name: Study in Denmark Scholarships
+    url: https://studyindenmark.dk/study-options/scholarships
+    authority_tier: official_gov
+    country_hint: DK
+    priority: 85
+
+  - name: Study in Norway (International Funding Info)
+    url: https://www.studyinnorway.no/
+    authority_tier: official_gov
+    country_hint: NO
+    priority: 80
+
+  - name: NL Scholarship (Netherlands)
+    url: https://www.studyinnl.org/finances/nl-scholarship
+    authority_tier: official_gov
+    country_hint: NL
+    priority: 86
+
+  - name: TU Delft Justus & Louise van Effen Excellence Scholarships
+    url: https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/scholarships/justus-louise-van-effen-excellence-scholarships
+    authority_tier: university
+    country_hint: NL
+    priority: 86
+
+  - name: Study in Italy — MAECI Government Scholarships
+    url: https://studyinitaly.esteri.it/
+    authority_tier: official_gov
+    country_hint: IT
+    priority: 90
+
+  - name: ARES Scholarships (Belgium — Wallonia-Brussels)
+    url: https://www.ares-ac.be/en/cooperation-au-developpement/bourses-et-stages
+    authority_tier: official_gov
+    country_hint: BE
+    priority: 88
+
+  - name: Master Mind Scholarships (Flanders, Belgium)
+    url: https://www.studyinflanders.be/scholarships/master-mind-scholarships
+    authority_tier: official_gov
+    country_hint: BE
+    priority: 88
+
+  - name: Grants.at — Austrian Official Scholarship Database (OeAD)
+    url: https://grants.at/en/
+    authority_tier: official_gov
+    country_hint: AT
+    priority: 90
+
+  - name: Stefan Banach Scholarship Programme (NAWA, Poland)
+    url: https://nawa.gov.pl/en/students/polish-citizenship-is-not-required/the-stefan-banach-scholarship-programme
+    authority_tier: official_gov
+    country_hint: PL
+    priority: 86
+
+  - name: Czech Government Scholarships for Developing Countries (MZV/DZS)
+    url: https://msmt.gov.cz/eu-and-international-affairs/government-scholarships-developing-countries
+    authority_tier: official_gov
+    country_hint: CZ
+    priority: 86
+
+  - name: Stipendium Hungaricum (Hungary)
+    url: https://stipendiumhungaricum.hu/apply/
+    authority_tier: official_gov
+    country_hint: HU
+    priority: 92
+
+  - name: Türkiye Bursları (Turkey)
+    url: https://www.turkiyeburslari.gov.tr/en/page/prospective-students/how-to-apply
+    authority_tier: official_gov
+    country_hint: TR
+    priority: 92
+
+  # ── North America (USA & Canada) ───────────────────────────────────────
+  - name: Fulbright Foreign Student Program (USA)
+    url: https://foreign.fulbrightonline.org/about/foreign-student-program
+    authority_tier: official_gov
+    country_hint: US
+    priority: 100
+
+  - name: Knight-Hennessy Scholars (Stanford University)
+    url: https://knight-hennessy.stanford.edu/admission
+    authority_tier: university
+    country_hint: US
+    priority: 95
+
+  - name: Joint Japan/World Bank Graduate Scholarship Program (JJ/WBGSP)
+    url: https://www.worldbank.org/en/programs/scholarships/jj-wbgsp
+    authority_tier: foundation
+    country_hint: MULTIPLE
+    priority: 92
+
+  - name: Vanier Canada Graduate Scholarships
+    url: https://vanier.gc.ca/en/home-accueil.html
+    authority_tier: official_gov
+    country_hint: CA
+    priority: 90
+
+  - name: McCall MacBain Scholarships (McGill University)
+    url: https://mccallmacbainscholars.org/
+    authority_tier: foundation
+    country_hint: CA
+    priority: 90
+
+  - name: Lester B. Pearson International Scholarship (University of Toronto)
+    url: https://future.utoronto.ca/pearson/about/
+    authority_tier: university
+    country_hint: CA
+    priority: 90
+
+  # ── East & South Asia ──────────────────────────────────────────────────
+  - name: MEXT Scholarship (Japan)
+    url: https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/
+    authority_tier: official_gov
+    country_hint: JP
+    priority: 95
+
+  - name: OIST PhD Admissions (Okinawa Institute of Science & Technology, Japan)
+    url: https://admissions.oist.jp/
+    authority_tier: university
+    country_hint: JP
+    priority: 90
+
+  - name: Global Korea Scholarship (GKS)
+    url: https://www.studyinkorea.go.kr/ko/plan/scholarship.do
+    authority_tier: official_gov
+    country_hint: KR
+    priority: 90
+
+  - name: KAIST International Student Scholarships (South Korea)
+    url: https://admission.kaist.ac.kr/intl-graduate/Admission/Scholarship
+    authority_tier: university
+    country_hint: KR
+    priority: 88
+
+  - name: Chinese Government Scholarship (CSC)
+    url: https://www.campuschina.org/scholarships/index.html
+    authority_tier: official_gov
+    country_hint: CN
+    priority: 90
+
+  - name: Schwarzman Scholars (Tsinghua University, China)
+    url: https://www.schwarzmanscholars.org/admissions/
+    authority_tier: foundation
+    country_hint: CN
+    priority: 90
+
+  - name: Hong Kong PhD Fellowship Scheme (HKPFS / RGC)
+    url: https://cerg1.ugc.edu.hk/hkpfs/index.html
+    authority_tier: official_gov
+    country_hint: HK
+    priority: 92
+
+  - name: HKU Presidential PhD Scholarship (University of Hong Kong)
+    url: https://gradsch.hku.hk/prospective_students/fees_scholarships_and_financial_support/hku_presidential_phd_scholar_programme
+    authority_tier: university
+    country_hint: HK
+    priority: 88
+
+  - name: TaiwanICDF International Higher Education Scholarship Program
+    url: https://www.icdf.org.tw/wSite/np?ctNode=31561&mp=2
+    authority_tier: official_gov
+    country_hint: TW
+    priority: 88
+
+  - name: ICCR Scholarships (Indian Council for Cultural Relations)
+    url: https://www.iccr.gov.in/home
+    authority_tier: official_gov
+    country_hint: IN
+    priority: 86
+
+  # ── Southeast Asia ─────────────────────────────────────────────────────
+  - name: Singapore International Graduate Award (SINGA)
+    url: https://www.a-star.edu.sg/Scholarships/for-graduate-studies/singapore-international-graduate-award-singa
+    authority_tier: official_gov
+    country_hint: SG
+    priority: 90
+
+  - name: NUS Graduate Research Scholarships (Singapore)
+    url: https://nusgs.nus.edu.sg/scholarships/
+    authority_tier: university
+    country_hint: SG
+    priority: 88
+
+  - name: Malaysia International Scholarship (MIS / MOHE)
+    url: https://biasiswa.mohe.gov.my/INTER/
+    authority_tier: official_gov
+    country_hint: MY
+    priority: 86
+
+  - name: KNB Scholarship — Indonesia Developing Countries Partnership
+    url: https://knb.kemdiktisaintek.go.id/
+    authority_tier: official_gov
+    country_hint: ID
+    priority: 85
+
+  - name: Brunei Darussalam Government Scholarship (MFA)
+    url: https://www.mfa.gov.bn/Pages/online-bdgs.aspx
+    authority_tier: official_gov
+    country_hint: BN
+    priority: 85
+
+  # ── Middle East & Gulf ─────────────────────────────────────────────────
+  - name: Study in Saudi — Official Scholarship Portal
+    url: https://studyinsaudi.moe.gov.sa/
+    authority_tier: official_gov
+    country_hint: SA
+    priority: 90
+
+  - name: KAUST Fellowship (King Abdullah University of Science & Technology)
+    url: https://admissions.kaust.edu.sa/fellowship.html
+    authority_tier: university
+    country_hint: SA
+    priority: 92
+
+  - name: MBZUAI Full AI Graduate Scholarship (Abu Dhabi, UAE)
+    url: https://mbzuai.ac.ae/study/admissions/
+    authority_tier: university
+    country_hint: AE
+    priority: 92
+
+  - name: Khalifa University Scholarships (UAE)
+    url: https://www.ku.ac.ae/scholarships
+    authority_tier: university
+    country_hint: AE
+    priority: 88
+
+  - name: Qatar University International Scholarships
+    url: https://www.qu.edu.qa/students/admission/scholarships
+    authority_tier: university
+    country_hint: QA
+    priority: 86
+
+  # ── Oceania ────────────────────────────────────────────────────────────
+  - name: Australia Awards Scholarships
+    url: https://www.dfat.gov.au/people-to-people/australia-awards/australia-awards-scholarships
+    authority_tier: official_gov
+    country_hint: AU
+    priority: 95
+
+  - name: Manaaki New Zealand Scholarships
+    url: https://www.nzscholarships.govt.nz/
+    authority_tier: official_gov
+    country_hint: NZ
+    priority: 90
+
+  # ── Global Foundations (Africa & Developing Countries Focus) ───────────
+  - name: Mastercard Foundation Scholars Program
+    url: https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/
+    authority_tier: foundation
+    country_hint: MULTIPLE
+    priority: 95
+
+  - name: Aga Khan Foundation International Scholarship Programme
+    url: https://the.akdn/en/how-we-work/our-agencies/aga-khan-foundation/international-scholarship-programme
+    authority_tier: foundation
+    country_hint: MULTIPLE
+    priority: 90
+
+  - name: Rotary Foundation Global Grants Scholarships
+    url: https://www.rotary.org/en/our-programs/scholarships
+    authority_tier: foundation
+    country_hint: MULTIPLE
+    priority: 88
+
+  # ── Eurasia ────────────────────────────────────────────────────────────
+  - name: Education in Russia — Government Scholarship Portal
+    url: https://education-in-russia.com/
+    authority_tier: official_gov
+    country_hint: RU
+    priority: 82
+
+  # ── Reputable Discovery Directories (used to discover official URLs) ───
+  - name: Scholars4Dev — International Scholarships Directory
+    url: https://www.scholars4dev.com/
+    authority_tier: aggregator
+    country_hint: MULTIPLE
+    priority: 70
+    notes: Discovery hub for developing-country international scholarships; always prefer official source.
+
+  - name: Opportunities Circle — Global Scholarships & Fellowships
+    url: https://www.opportunitiescircle.com/category/scholarships/
+    authority_tier: aggregator
+    country_hint: MULTIPLE
+    priority: 65
+
+  - name: FindAPhD — Funded PhD Projects Directory
+    url: https://www.findaphd.com/phds/?01w0
+    authority_tier: aggregator
+    country_hint: MULTIPLE
+    priority: 70
+
+  - name: ScholarshipPortal (Studyportals)
+    url: https://www.scholarshipportal.com/
+    authority_tier: aggregator
+    country_hint: MULTIPLE
+    priority: 65
+
+# Rotating search templates executed via self-hosted SearXNG.
+# Discovery rotates through ALL queries in round-robin batches so every cycle finds fresh URLs.
+discovery_queries:
+  # Global & degree-level sweeps
+  - "fully funded masters scholarship international students apply deadline 2026 2027"                        
+  - "fully funded phd scholarship international students official site 2027"
+  - "fully funded undergraduate scholarship international students full tuition apply"
+  - "postdoctoral fellowship international researchers fully funded apply"
+  - "tuition free university scholarship international students English taught"
+
+  # Official government / academic domains
+  - "site:.gov scholarship international students apply"
+  - "site:.edu graduate fellowship international students deadline"
+  - "site:.ac.uk postgraduate scholarship international students fully funded"
+  - "site:.edu.au international research scholarship stipend apply"
+  - "site:.ac.jp english graduate scholarship international students"
+  - "site:.europa.eu scholarship fellowship master phd apply"
+
+  # Europe
+  - "Germany DAAD masters scholarship international students apply 2027"
+  - "UK university masters scholarship developing countries fully funded"
+  - "France Italy Spain Netherlands Belgium masters scholarship international students"
+  - "Sweden Norway Finland Denmark scholarship international students apply"
+  - "Switzerland Austria Poland Czechia Hungary government scholarship international"
+
+  # North America & Oceania
+  - "USA fully funded graduate fellowship international students apply 2027"
+  - "Canada fully funded masters phd scholarship international students"
+  - "Australia New Zealand government scholarship international students apply"
+
+  # Asia & Middle East
+  - "Japan MEXT university recommendation scholarship international students"
+  - "South Korea GKS university scholarship international students apply"
+  - "China CSC university scholarship english taught masters phd"
+  - "Singapore Hong Kong Taiwan fully funded graduate scholarship"
+  - "Saudi Arabia UAE Qatar fully funded graduate scholarship international"
+  - "Malaysia Indonesia Thailand Brunei India government scholarship apply"
+
+  # Regional & demographic access
+  - "African students fully funded scholarship masters phd apply 2027"
+  - "Ethiopian students scholarship international masters phd apply"
+  - "developing countries fully funded masters scholarship apply"
+  - "Latin America Asia Africa bilateral government scholarship"
+  - "women in STEM fully funded scholarship fellowship international"
+
+  # High-demand fields
+  - "computer science AI machine learning fully funded masters phd scholarship"
+  - "engineering renewable energy climate scholarship international students"
+  - "public health medicine global health scholarship fully funded"
+  - "economics development policy MBA fully funded scholarship international"
+  - "data science cybersecurity fellowship international students apply"
+  - "scholarship call for applications filetype:pdf 2026 2027"
